@@ -1,0 +1,220 @@
+:root {
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color: #1f2430;
+    background:
+        radial-gradient(circle at top left, rgba(255, 210, 120, 0.85), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(21, 164, 250, 0.3), transparent 30%),
+        #f5f1ea;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+a {
+    color: #0057b8;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.auth-layout,
+.dashboard-shell {
+    min-height: 100vh;
+}
+
+.auth-layout {
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+}
+
+.auth-layout--sunrise {
+    background:
+        linear-gradient(135deg, rgba(255, 173, 96, 0.45), rgba(255, 245, 220, 0.7)),
+        #fff7ef;
+}
+
+.auth-layout--sea {
+    background:
+        linear-gradient(135deg, rgba(110, 208, 255, 0.35), rgba(247, 255, 252, 0.85)),
+        #eef8fb;
+}
+
+.auth-card {
+    width: min(100%, 460px);
+    padding: 2rem;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 80px rgba(49, 52, 58, 0.16);
+}
+
+.auth-card__header h1 {
+    margin: 0.2rem 0 0.5rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.auth-card__header p {
+    margin: 0;
+    color: #5e6573;
+}
+
+.auth-card__eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    color: #8b6233;
+}
+
+.auth-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.auth-form label {
+    display: grid;
+    gap: 0.45rem;
+    font-weight: 600;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid rgba(60, 70, 90, 0.15);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.primary-button,
+.secondary-button {
+    border: none;
+    border-radius: 999px;
+    padding: 0.85rem 1.2rem;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.primary-button {
+    background: linear-gradient(135deg, #ff8451, #ffb347);
+    color: #1f2430;
+    box-shadow: 0 10px 24px rgba(255, 132, 81, 0.28);
+}
+
+.secondary-button {
+    background: rgba(18, 93, 152, 0.12);
+    color: #0a4d83;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-1px);
+}
+
+.form-error,
+.form-success {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+}
+
+.form-error {
+    background: rgba(196, 58, 58, 0.12);
+    color: #912b2b;
+}
+
+.form-success {
+    background: rgba(34, 136, 82, 0.14);
+    color: #22663f;
+}
+
+.demo-panel {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 16px;
+    background: rgba(24, 36, 58, 0.06);
+    font-size: 0.95rem;
+}
+
+.auth-card__footer {
+    margin-top: 1.3rem;
+    color: #5e6573;
+}
+
+.screen-center {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+.dashboard-shell {
+    padding: 2rem;
+    background:
+        radial-gradient(circle at top left, rgba(255, 183, 77, 0.35), transparent 24%),
+        linear-gradient(180deg, #fffdf8, #eef4f8);
+}
+
+.hero-panel {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: start;
+    padding: 2rem;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 18px 50px rgba(50, 70, 92, 0.12);
+}
+
+.hero-panel h1 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.status-grid article {
+    padding: 1.2rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 18px 50px rgba(50, 70, 92, 0.1);
+}
+
+.status-grid span {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #677083;
+}
+
+@media (max-width: 700px) {
+    .hero-panel {
+        flex-direction: column;
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-layout,
+    .dashboard-shell {
+        padding: 1rem;
+    }
+}

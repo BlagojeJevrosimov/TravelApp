@@ -1,0 +1,24 @@
+services:
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: travelapp-openldap
+    environment:
+      LDAP_ORGANISATION: TravelApp
+      LDAP_DOMAIN: travelapp.local
+      LDAP_ADMIN_PASSWORD: adminpassword
+    ports:
+      - "1389:389"
+      - "1636:636"
+    volumes:
+      - ./seed:/container/service/slapd/assets/config/bootstrap/ldif/custom
+
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    container_name: travelapp-phpldapadmin
+    environment:
+      PHPLDAPADMIN_LDAP_HOSTS: openldap
+      PHPLDAPADMIN_HTTPS: "false"
+    ports:
+      - "8085:80"
+    depends_on:
+      - openldap
